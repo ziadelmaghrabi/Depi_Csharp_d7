@@ -250,7 +250,32 @@ public class File:IWritable, IReadable
     }
 }
 
+public abstract class Shape
+{
+    public virtual void Draw() { Console.WriteLine("Drawing shape"); }
 
+    public abstract int  CalcArae();
+
+}
+
+
+public class React:Shape
+{
+    public int Highet { get; set; }
+    public int Width { get; set; }
+
+    public React(int h,int w)
+    {
+        Highet=h; Width=w;
+    }
+
+    public override void Draw() { Console.WriteLine("Draw Reactangle"); }
+    public override  int  CalcArae()
+    {
+       return Highet*Width;
+         
+    }
+}
 
 
 
@@ -397,7 +422,11 @@ namespace csharp7
             //r.Read();
 
             //-----------------------------------------------------------------------------
+             Shape shape = new React(5,3);
+            shape.Draw();
+            Console.WriteLine($"Area is ={shape.CalcArae()}");
 
+           
  
             Console.ReadLine();
         }
